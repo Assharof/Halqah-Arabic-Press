@@ -19,6 +19,21 @@ def unique_slug(model, value, instance_pk=None):
     return slug
 
 
+class StoredFile(models.Model):
+    """File bytes for uploads that cannot be written to the server disk."""
+
+    name = models.CharField(max_length=255, unique=True)
+    content = models.BinaryField()
+    content_type = models.CharField(max_length=100, blank=True)
+
+    class Meta:
+        verbose_name = "Stored file"
+        verbose_name_plural = "Stored files"
+
+    def __str__(self):
+        return self.name
+
+
 class Category(models.Model):
     name = models.CharField("Name", max_length=120)
     slug = models.SlugField("Slug", max_length=140, unique=True, allow_unicode=True, blank=True)
