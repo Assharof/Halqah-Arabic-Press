@@ -1,0 +1,28 @@
+{% extends "blog/base.html" %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block meta %}
+  <meta name="description" content="{{ post.excerpt }}">
+{% endblock %}
+
+{% block content %}
+  <article class="reading">
+    <p class="meta">
+      <a href="{{ post.category.get_absolute_url }}">{{ post.category.name }}</a>
+      <time datetime="{{ post.published_at|date:'Y-m-d' }}">{{ post.published_at|date:"j F Y" }}</time>
+    </p>
+    <h1>{{ post.title }}</h1>
+    <p class="byline">
+      <a href="{% url 'author' post.author.username %}">{{ post.author_name }}</a>
+    </p>
+    {% if post.cover %}
+      <figure class="hero">
+        <img src="{{ post.cover.url }}" alt="">
+      </figure>
+    {% endif %}
+    <div class="prose">
+      {{ post.body|safe }}
+    </div>
+  </article>
+{% endblock %}

@@ -1,0 +1,241 @@
+:root {
+  --paper: #f4efe6;
+  --paper-deep: #ebe3d4;
+  --ink: #1c1915;
+  --ink-soft: #5c5348;
+  --rule: #d9cbb6;
+  --seal: #00afe8;
+  --measure: 42rem;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top, rgba(0, 175, 232, 0.12), transparent 46%),
+    var(--paper);
+  color: var(--ink);
+  font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+
+a { color: inherit; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.masthead {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 1.5rem;
+  text-align: center;
+  border-bottom: 1px solid var(--rule);
+}
+
+.kicker,
+.tagline {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.brand {
+  display: inline-block;
+  margin: 0.25rem 0 0.35rem;
+  text-decoration: none;
+}
+
+.brand img {
+  display: block;
+  width: 9.5rem;
+  height: auto;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1rem;
+  margin-top: 1.1rem;
+}
+
+.nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav a:hover { color: var(--seal); }
+
+.search {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.search input {
+  width: min(22rem, 70vw);
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: #fffdf8;
+  color: var(--ink);
+  font: inherit;
+}
+
+.search button {
+  padding: 0.45rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--seal);
+  color: #08222c;
+  font-weight: 600;
+  font: inherit;
+  cursor: pointer;
+}
+
+main {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.lead h1,
+.reading h1 {
+  margin: 0 0 0.4rem;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.lead p { margin: 0 0 1.5rem; color: var(--ink-soft); }
+
+.entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.entries li:last-child .entry { border-bottom: 1px solid var(--rule); }
+
+.entry-body h2 {
+  margin: 0.15rem 0 0.35rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.entry-body h2 a { text-decoration: none; }
+
+.entry-body h2 a:hover { color: var(--seal); }
+
+.meta,
+.byline {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.meta { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+
+.meta a,
+.byline a { color: var(--seal); text-decoration: none; }
+
+.excerpt { margin: 0.35rem 0; }
+
+.cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  background: var(--paper-deep);
+}
+
+.cover {
+  display: block;
+  height: 10.5rem;
+  overflow: hidden;
+}
+
+.hero {
+  margin: 1.25rem 0 0;
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: transparent;
+}
+
+.reading { max-width: var(--measure); }
+
+.prose { margin-top: 1.25rem; font-size: 1.12rem; }
+
+.prose p { margin: 0 0 1rem; }
+
+.prose h2,
+.prose h3 { line-height: 1.4; }
+
+.prose blockquote {
+  margin: 1rem 0;
+  padding-inline-start: 1rem;
+  border-inline-start: 3px solid var(--seal);
+  color: var(--ink-soft);
+}
+
+.prose img { max-width: 100%; height: auto; }
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  color: var(--ink-soft);
+}
+
+.pager a { color: var(--seal); font-weight: 600; text-decoration: none; }
+
+.empty {
+  padding: 2rem 0;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--rule);
+}
+
+.colophon {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 2.5rem;
+  color: var(--ink-soft);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .brand img { width: 8rem; }
+  .entry { grid-template-columns: 1fr; }
+  .cover { height: 16rem; }
+}

@@ -1,0 +1,30 @@
+from django.contrib import admin
+
+from .models import Category, Post
+
+
+@admin.register(Category)
+class CategoryAdmin(admin.ModelAdmin):
+    list_display = ("name", "slug")
+    search_fields = ("name", "description")
+    prepopulated_fields = {}
+
+
+@admin.register(Post)
+class PostAdmin(admin.ModelAdmin):
+    list_display = ("title", "category", "author", "status", "published_at")
+    list_filter = ("status", "category", "published_at")
+    search_fields = ("title", "excerpt", "body")
+    autocomplete_fields = ("author", "category")
+    date_hierarchy = "published_at"
+    readonly_fields = ("created_at", "updated_at")
+    fieldsets = (
+        (None, {"fields": ("title", "slug", "excerpt", "body", "cover")}),
+        ("Publishing", {"fields": ("author", "category", "status", "published_at")}),
+        ("Record", {"fields": ("created_at", "updated_at")}),
+    )
+
+    def get_changeform_initial_data(self, request):
+        initial = super().get_changeform_initial_data(request)
+        initial.setdefault("author", request.user.pk)
+        return initial

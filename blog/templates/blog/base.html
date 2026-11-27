@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}حلقة{% endblock %} — جامعة إبادان</title>
+  {% block meta %}{% endblock %}
+  <link rel="icon" href="{% static 'blog/logo.png' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'blog/site.css' %}">
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="{% url 'home' %}">
+      <img src="{% static 'blog/logo.png' %}" alt="حلقة — حلقة طلبة اللغة العربية والدراسات الإسلامية، جامعة إبادان">
+    </a>
+    <p class="tagline">مدونة حلقة طلبة اللغة العربية والدراسات الإسلامية</p>
+    <nav class="nav" aria-label="التنقل">
+      <a href="{% url 'home' %}">الرئيسية</a>
+      {% for category in nav_categories %}
+        <a href="{{ category.get_absolute_url }}">{{ category.name }}</a>
+      {% endfor %}
+    </nav>
+    <form class="search" action="{% url 'search' %}" method="get" role="search">
+      <label class="visually-hidden" for="q">بحث</label>
+      <input id="q" type="search" name="q" value="{{ query|default:'' }}" placeholder="ابحث في المقالات">
+      <button type="submit">بحث</button>
+    </form>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="colophon">
+    <p>حلقة طلبة اللغة العربية والدراسات الإسلامية — جامعة إبادان</p>
+  </footer>
+</body>
+</html>

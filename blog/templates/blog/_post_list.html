@@ -1,0 +1,39 @@
+{% if page_obj.object_list %}
+  <ol class="entries">
+    {% for post in page_obj %}
+      <li>
+        <article class="entry">
+          {% if post.cover %}
+            <a class="cover" href="{{ post.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+              <img src="{{ post.cover.url }}" alt="">
+            </a>
+          {% endif %}
+          <div class="entry-body">
+            <p class="meta">
+              <a href="{{ post.category.get_absolute_url }}">{{ post.category.name }}</a>
+              <time datetime="{{ post.published_at|date:'Y-m-d' }}">{{ post.published_at|date:"j F Y" }}</time>
+            </p>
+            <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+            <p class="excerpt">{{ post.excerpt }}</p>
+            <p class="byline">
+              <a href="{% url 'author' post.author.username %}">{{ post.author_name }}</a>
+            </p>
+          </div>
+        </article>
+      </li>
+    {% endfor %}
+  </ol>
+  {% if page_obj.paginator.num_pages > 1 %}
+    <nav class="pager" aria-label="صفحات المقالات">
+      {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}{% if query %}&amp;q={{ query|urlencode }}{% endif %}">السابق</a>
+      {% endif %}
+      <span>صفحة {{ page_obj.number }} من {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}{% if query %}&amp;q={{ query|urlencode }}{% endif %}">التالي</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+{% else %}
+  <p class="empty">{{ empty_message|default:"لا توجد مقالات منشورة بعد." }}</p>
+{% endif %}

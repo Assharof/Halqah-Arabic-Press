@@ -1,0 +1,17 @@
+{% extends "blog/base.html" %}
+
+{% block title %}بحث{% endblock %}
+
+{% block content %}
+  <section class="lead">
+    <h1>بحث</h1>
+    {% if query %}
+      <p>نتائج البحث عن «{{ query }}».</p>
+    {% else %}
+      <p>اكتب كلمة للبحث في العناوين والمقتطفات والنصوص.</p>
+    {% endif %}
+  </section>
+  {% if query %}
+    {% include "blog/_post_list.html" with empty_message="لا توجد نتائج لهذا البحث." %}
+  {% endif %}
+{% endblock %}

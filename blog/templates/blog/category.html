@@ -1,0 +1,11 @@
+{% extends "blog/base.html" %}
+
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block content %}
+  <section class="lead">
+    <h1>{{ category.name }}</h1>
+    {% if category.description %}<p>{{ category.description }}</p>{% endif %}
+  </section>
+  {% include "blog/_post_list.html" %}
+{% endblock %}

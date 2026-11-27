@@ -1,0 +1,11 @@
+{% extends "blog/base.html" %}
+
+{% block title %}{{ author_name }}{% endblock %}
+
+{% block content %}
+  <section class="lead">
+    <h1>{{ author_name }}</h1>
+    <p>مقالات الكاتب المنشورة.</p>
+  </section>
+  {% include "blog/_post_list.html" %}
+{% endblock %}
