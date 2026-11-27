@@ -1,5 +1,6 @@
 """Halqah settings: Arabic department blog."""
 import os
+import urllib.parse
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -72,6 +73,26 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
+def _postgres_database():
+    """Use the hosted Neon database when Vercel has connected it."""
+    raw = os.environ.get("DATABASE_POSTGRES_URL_NON_POOLING") or os.environ.get("DATABASE_URL")
+    if not raw:
+        return None
+    parsed = urllib.parse.urlparse(raw)
+    sslmode = urllib.parse.parse_qs(parsed.query).get("sslmode", ["require"])[0]
+    return {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": parsed.path.lstrip("/"),
+        "USER": urllib.parse.unquote(parsed.username or ""),
+        "PASSWORD": urllib.parse.unquote(parsed.password or ""),
+        "HOST": parsed.hostname or "",
+        "PORT": parsed.port or 5432,
+        "CONN_MAX_AGE": 0,
+        "DISABLE_SERVER_SIDE_CURSORS": True,
+        "OPTIONS": {"sslmode": sslmode},
+    }
+
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
@@ -79,12 +100,16 @@ DATABASES = {
     }
 }
 
-# Vercel’s disk is read-only. Open the bundled database without creating
-# journal files, and keep login state in the cookie instead of the database.
-if ON_VERCEL:
+_POSTGRES = _postgres_database()
+if _POSTGRES:
+    DATABASES["default"] = _POSTGRES
+elif ON_VERCEL:
+    # No hosted database: the bundled file cannot be written.
     _db_path = (BASE_DIR / "db.sqlite3").as_posix()
     DATABASES["default"]["NAME"] = f"file:{_db_path}?mode=ro&immutable=1"
     DATABASES["default"]["OPTIONS"] = {"uri": True}
+
+if ON_VERCEL:
     SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True

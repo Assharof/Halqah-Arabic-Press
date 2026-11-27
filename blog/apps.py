@@ -9,7 +9,8 @@ class BlogConfig(AppConfig):
     def ready(self):
         from django.conf import settings
 
-        if not settings.ON_VERCEL:
+        database_name = str(settings.DATABASES["default"].get("NAME", ""))
+        if "immutable=1" not in database_name:
             return
         from django.contrib.auth.models import update_last_login
         from django.contrib.auth.signals import user_logged_in
