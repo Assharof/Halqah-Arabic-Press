@@ -6,14 +6,28 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 ON_VERCEL = os.environ.get("VERCEL") == "1"
 
-SECRET_KEY = os.environ.get(
-    "SECRET_KEY",
-    "django-insecure-halqah-dev-only-change-before-deploy",
-)
+
+def _deployment_hosts():
+    """Hostnames Vercel injects for this deployment, preview, and production URL."""
+    hosts = []
+    for key in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+        raw = os.environ.get(key, "").strip()
+        host = raw.removeprefix("https://").removeprefix("http://").split("/")[0]
+        if host and host not in hosts:
+            hosts.append(host)
+    return hosts
+
+
+_VERCEL_HOSTS = _deployment_hosts()
+
+_SECRET_KEY = os.environ.get("SECRET_KEY", "").strip()
+if ON_VERCEL and not _SECRET_KEY:
+    raise RuntimeError("Set SECRET_KEY in the Vercel project environment before deploying.")
+SECRET_KEY = _SECRET_KEY or "django-insecure-halqah-dev-only-change-before-deploy"
 
 DEBUG = not ON_VERCEL
 
-ALLOWED_HOSTS = ["127.0.0.1", "localhost", ".vercel.app"]
+ALLOWED_HOSTS = ["127.0.0.1", "localhost", ".vercel.app", *_VERCEL_HOSTS]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -64,11 +78,15 @@ DATABASES = {
     }
 }
 
-# Vercel’s disk is read-only, so the bundled database is opened read-only.
+# Vercel’s disk is read-only. Open the bundled database without creating
+# journal files, and keep login state in the cookie instead of the database.
 if ON_VERCEL:
-    DATABASES["default"]["NAME"] = f"file:{(BASE_DIR / 'db.sqlite3').as_posix()}?mode=ro"
+    _db_path = (BASE_DIR / "db.sqlite3").as_posix()
+    DATABASES["default"]["NAME"] = f"file:{_db_path}?mode=ro&immutable=1"
     DATABASES["default"]["OPTIONS"] = {"uri": True}
     SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
@@ -82,13 +100,16 @@ TIME_ZONE = "Africa/Algiers"
 USE_I18N = True
 USE_TZ = True
 
-STATIC_URL = "static/"
+STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-CSRF_TRUSTED_ORIGINS = ["https://*.vercel.app"]
+CSRF_TRUSTED_ORIGINS = [
+    "https://*.vercel.app",
+    *[f"https://{host}" for host in _VERCEL_HOSTS],
+]
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
-MEDIA_URL = "media/"
+MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
