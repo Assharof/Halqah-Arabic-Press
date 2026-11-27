@@ -5,7 +5,8 @@ from .models import Category, Post
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
-    list_display = ("name", "slug")
+    list_display = ("name", "slug", "position")
+    list_editable = ("position",)
     search_fields = ("name", "description")
     prepopulated_fields = {}
 

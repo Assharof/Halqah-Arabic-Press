@@ -1,0 +1,17 @@
+<article class="story {{ story_class }}">
+  {% if post.cover %}
+    <a class="story-cover" href="{{ post.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ post.cover.url }}" alt="">
+    </a>
+  {% endif %}
+  <p class="badge-row">
+    <a class="badge" href="{{ post.category.get_absolute_url }}">{{ post.category.name }}</a>
+  </p>
+  <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+  <p class="story-meta">
+    <a href="{% url 'author' post.author.username %}">{{ post.author_name }}</a>
+    <time datetime="{{ post.published_at|date:'Y-m-d' }}">{{ post.published_at|date:"j F Y" }}</time>
+  </p>
+  <p class="excerpt">{{ post.excerpt }}</p>
+  <a class="more" href="{{ post.get_absolute_url }}">اقرأ المزيد</a>
+</article>

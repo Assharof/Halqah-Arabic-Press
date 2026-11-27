@@ -1,6 +1,4 @@
-import json
 import mimetypes
-import time
 from pathlib import Path
 from urllib.parse import quote
 
@@ -34,26 +32,6 @@ class DatabaseStorage(Storage):
             name=relative,
             defaults={"content": payload, "content_type": content_type},
         )
-        # region agent log
-        try:
-            with Path(settings.BASE_DIR, "debug-7f6867.log").open("a", encoding="utf-8") as log:
-                log.write(
-                    json.dumps(
-                        {
-                            "sessionId": "7f6867",
-                            "runId": "post-fix",
-                            "hypothesisId": "A",
-                            "location": "blog/storage.py:_save",
-                            "message": "cover stored in database",
-                            "data": {"name": relative, "bytes": len(payload)},
-                            "timestamp": int(time.time() * 1000),
-                        }
-                    )
-                    + "\n"
-                )
-        except OSError:
-            pass
-        # endregion
         return relative
 
     def exists(self, name):

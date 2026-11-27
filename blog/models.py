@@ -38,11 +38,12 @@ class Category(models.Model):
     name = models.CharField("Name", max_length=120)
     slug = models.SlugField("Slug", max_length=140, unique=True, allow_unicode=True, blank=True)
     description = models.CharField("Short description", max_length=280, blank=True)
+    position = models.PositiveSmallIntegerField("Order", default=0)
 
     class Meta:
         verbose_name = "Category"
         verbose_name_plural = "Categories"
-        ordering = ["name"]
+        ordering = ["position", "name"]
 
     def __str__(self):
         return self.name

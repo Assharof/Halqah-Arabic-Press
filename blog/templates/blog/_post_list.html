@@ -1,28 +1,25 @@
 {% if page_obj.object_list %}
-  <ol class="entries">
-    {% for post in page_obj %}
-      <li>
-        <article class="entry">
-          {% if post.cover %}
-            <a class="cover" href="{{ post.get_absolute_url }}" tabindex="-1" aria-hidden="true">
-              <img src="{{ post.cover.url }}" alt="">
-            </a>
-          {% endif %}
-          <div class="entry-body">
-            <p class="meta">
-              <a href="{{ post.category.get_absolute_url }}">{{ post.category.name }}</a>
-              <time datetime="{{ post.published_at|date:'Y-m-d' }}">{{ post.published_at|date:"j F Y" }}</time>
-            </p>
-            <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
-            <p class="excerpt">{{ post.excerpt }}</p>
-            <p class="byline">
-              <a href="{% url 'author' post.author.username %}">{{ post.author_name }}</a>
-            </p>
-          </div>
-        </article>
-      </li>
-    {% endfor %}
-  </ol>
+  <div class="board">
+    <div class="board-top">
+      {% with post=page_obj.object_list.0 story_class="feature" %}
+        {% include "blog/_story.html" %}
+      {% endwith %}
+      {% if page_obj.object_list|length > 1 %}
+        <div class="board-side">
+          {% for post in page_obj.object_list|slice:"1:3" %}
+            {% include "blog/_story.html" with story_class="side" %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+    {% if page_obj.object_list|length > 3 %}
+      <div class="board-grid">
+        {% for post in page_obj.object_list|slice:"3:" %}
+          {% include "blog/_story.html" with story_class="card" %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
   {% if page_obj.paginator.num_pages > 1 %}
     <nav class="pager" aria-label="صفحات المقالات">
       {% if page_obj.has_previous %}
