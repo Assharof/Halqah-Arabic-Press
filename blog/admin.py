@@ -13,15 +13,15 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Post)
 class PostAdmin(admin.ModelAdmin):
-    list_display = ("title", "category", "author", "status", "published_at")
+    list_display = ("title", "writer", "author", "category", "status", "published_at")
     list_filter = ("status", "category", "published_at")
-    search_fields = ("title", "excerpt", "body")
+    search_fields = ("title", "excerpt", "body", "writer")
     autocomplete_fields = ("author", "category")
     date_hierarchy = "published_at"
     readonly_fields = ("created_at", "updated_at")
     fieldsets = (
         (None, {"fields": ("title", "slug", "excerpt", "body", "cover")}),
-        ("Publishing", {"fields": ("author", "category", "status", "published_at")}),
+        ("Publishing", {"fields": ("writer", "author", "category", "status", "published_at")}),
         ("Record", {"fields": ("created_at", "updated_at")}),
     )
 

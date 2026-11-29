@@ -9,8 +9,9 @@
   </p>
   <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
   <p class="story-meta">
-    <a href="{% url 'author' post.author.username %}">{{ post.author_name }}</a>
+    <span class="writer-inline">بقلم: {{ post.writer_name }}</span>
     <time datetime="{{ post.published_at|date:'Y-m-d' }}">{{ post.published_at|date:"j F Y" }}</time>
+    <a href="{% url 'author' post.author.username %}">{{ post.author_name }}</a>
   </p>
   <p class="excerpt">{{ post.excerpt }}</p>
   <a class="more" href="{{ post.get_absolute_url }}">اقرأ المزيد</a>

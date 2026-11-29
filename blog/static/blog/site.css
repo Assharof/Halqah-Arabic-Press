@@ -250,10 +250,30 @@ main {
   font-size: 0.92rem;
 }
 
-.meta { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+.meta {
+  display: flex;
+  gap: 0.45rem 0.7rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 0.8rem;
+  letter-spacing: 0.02em;
+}
 
 .meta a,
 .byline a { color: var(--seal); text-decoration: none; }
+
+.writer {
+  margin: 0.15rem 0 0.9rem;
+  color: var(--seal);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.2rem;
+}
+
+.writer-inline {
+  color: var(--seal);
+  font-style: italic;
+}
 
 .excerpt { margin: 0.35rem 0; }
 

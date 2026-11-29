@@ -9,13 +9,14 @@
 {% block content %}
   <article class="reading">
     <p class="meta">
-      <a href="{{ post.category.get_absolute_url }}">{{ post.category.name }}</a>
       <time datetime="{{ post.published_at|date:'Y-m-d' }}">{{ post.published_at|date:"j F Y" }}</time>
+      <span class="dot" aria-hidden="true">|</span>
+      <a href="{% url 'author' post.author.username %}">{{ post.author_name }}</a>
+      <span class="dot" aria-hidden="true">|</span>
+      <a href="{{ post.category.get_absolute_url }}">{{ post.category.name }}</a>
     </p>
     <h1>{{ post.title }}</h1>
-    <p class="byline">
-      <a href="{% url 'author' post.author.username %}">{{ post.author_name }}</a>
-    </p>
+    <p class="writer">بقلم: {{ post.writer_name }}</p>
     {% if post.cover %}
       <figure class="hero">
         <img src="{{ post.cover.url }}" alt="">

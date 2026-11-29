@@ -76,9 +76,10 @@ class Post(models.Model):
     excerpt = models.CharField("Excerpt", max_length=300)
     body = CKEditor5Field("Body", config_name="default")
     cover = models.ImageField("Cover", upload_to="covers/%Y/%m/", blank=True)
+    writer = models.CharField("Writer", max_length=160, blank=True)
     author = models.ForeignKey(
         settings.AUTH_USER_MODEL,
-        verbose_name="Author",
+        verbose_name="Posted by",
         on_delete=models.PROTECT,
         related_name="posts",
     )
@@ -126,3 +127,7 @@ class Post(models.Model):
     def author_name(self):
         name = self.author.get_full_name().strip()
         return name or self.author.get_username()
+
+    @property
+    def writer_name(self):
+        return self.writer.strip() or self.author_name
