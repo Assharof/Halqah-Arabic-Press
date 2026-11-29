@@ -3,7 +3,17 @@
 {% block title %}{{ post.title }}{% endblock %}
 
 {% block meta %}
-  <meta name="description" content="{{ post.excerpt }}">
+  <meta name="description" content="{{ post.opening_text }}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{ post.title }}">
+  <meta property="og:description" content="{{ post.opening_text }}">
+  <meta property="og:url" content="{{ share_url }}">
+  <meta property="og:image" content="{{ share_image }}">
+  <meta property="og:locale" content="ar">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ post.title }}">
+  <meta name="twitter:description" content="{{ post.opening_text }}">
+  <meta name="twitter:image" content="{{ share_image }}">
 {% endblock %}
 
 {% block content %}
@@ -25,5 +35,55 @@
     <div class="prose">
       {{ post.body|safe }}
     </div>
+    <section class="share" aria-label="مشاركة">
+      <h2>شارك هذا</h2>
+      <div class="share-actions">
+        <a class="share-link" href="https://twitter.com/intent/tweet?url={{ share_url|urlencode }}&amp;text={{ share_text|urlencode }}" target="_blank" rel="noopener noreferrer">X</a>
+        <a class="share-link" href="https://www.facebook.com/sharer/sharer.php?u={{ share_url|urlencode }}" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a class="share-link" href="https://wa.me/?text={{ share_text|urlencode }}%0A{{ share_url|urlencode }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </section>
+    {% if related_posts %}
+      <section class="related" aria-label="مقالات مقترحة">
+        <ol>
+          {% for item in related_posts %}
+            <li>
+              <a href="{{ item.get_absolute_url }}">{{ item.title }}</a>
+              <p>
+                <time datetime="{{ item.published_at|date:'Y-m-d' }}">{{ item.published_at|date:"j F Y" }}</time>
+                في «<a href="{{ item.category.get_absolute_url }}">{{ item.category.name }}</a>»
+              </p>
+            </li>
+          {% endfor %}
+        </ol>
+      </section>
+    {% endif %}
+    <section class="comments" id="comments">
+      <h2>التعليقات</h2>
+      {% if comments %}
+        <ol>
+          {% for comment in comments %}
+            <li>
+              <p class="comment-name">{{ comment.name }}</p>
+              <time datetime="{{ comment.created_at|date:'Y-m-d' }}">{{ comment.created_at|date:"j F Y" }}</time>
+              <p>{{ comment.body|linebreaksbr }}</p>
+            </li>
+          {% endfor %}
+        </ol>
+      {% else %}
+        <p class="empty">كن أول من يعلّق.</p>
+      {% endif %}
+      <form class="comment-form" method="post" action="{{ post.get_absolute_url }}#comments">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+        {{ form.name }}
+        {{ form.name.errors }}
+        <label for="{{ form.body.id_for_label }}">{{ form.body.label }}</label>
+        {{ form.body }}
+        {{ form.body.errors }}
+        <button type="submit">إرسال</button>
+      </form>
+    </section>
   </article>
 {% endblock %}

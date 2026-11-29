@@ -131,3 +131,32 @@ class Post(models.Model):
     @property
     def writer_name(self):
         return self.writer.strip() or self.author_name
+
+    @property
+    def opening_text(self):
+        from django.utils.html import strip_tags
+
+        text = " ".join(strip_tags(self.body or "").split()) or self.excerpt
+        if len(text) > 200:
+            return text[:197].rstrip() + "…"
+        return text
+
+
+class Comment(models.Model):
+    post = models.ForeignKey(
+        Post,
+        verbose_name="Post",
+        on_delete=models.CASCADE,
+        related_name="comments",
+    )
+    name = models.CharField("Name", max_length=80)
+    body = models.TextField("Comment", max_length=1000)
+    created_at = models.DateTimeField("Created at", auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Comment"
+        verbose_name_plural = "Comments"
+        ordering = ["created_at"]
+
+    def __str__(self):
+        return f"{self.name}: {self.body[:40]}"

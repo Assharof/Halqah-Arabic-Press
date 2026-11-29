@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Category, Post
+from .models import Category, Comment, Post
 
 
 @admin.register(Category)
@@ -29,3 +29,10 @@ class PostAdmin(admin.ModelAdmin):
         initial = super().get_changeform_initial_data(request)
         initial.setdefault("author", request.user.pk)
         return initial
+
+
+@admin.register(Comment)
+class CommentAdmin(admin.ModelAdmin):
+    list_display = ("name", "post", "created_at")
+    search_fields = ("name", "body")
+    list_filter = ("created_at",)

@@ -321,6 +321,124 @@ main {
 
 .prose img { max-width: 100%; height: auto; }
 
+.share,
+.related,
+.comments {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.share h2,
+.comments h2 {
+  margin: 0 0 0.8rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.share-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid #c8c2b8;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.share-link:hover { border-color: var(--seal); color: var(--seal); }
+
+.related ol {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.related a {
+  color: var(--seal);
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.related p {
+  margin: 0.25rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.related p a { font-size: inherit; font-weight: 500; }
+
+.comments ol {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+}
+
+.comments li {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.comment-name {
+  margin: 0;
+  font-weight: 700;
+}
+
+.comments time {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.comment-form {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.comment-form label { font-weight: 600; }
+
+.comment-form input,
+.comment-form textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.6rem;
+  background: #fffdf8;
+  color: var(--ink);
+  font: inherit;
+}
+
+.comment-form button {
+  justify-self: start;
+  margin-top: 0.4rem;
+  padding: 0.45rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--seal);
+  color: #08222c;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.comment-form .errorlist {
+  margin: 0;
+  color: #9d2c2c;
+  font-size: 0.9rem;
+}
+
 .pager {
   display: flex;
   justify-content: space-between;
@@ -357,7 +475,8 @@ main {
   .entry { grid-template-columns: 1fr; }
   .cover { height: 16rem; }
   .board-top,
-  .board-grid { grid-template-columns: 1fr; }
+  .board-grid,
+  .related ol { grid-template-columns: 1fr; }
   .story.feature h2 { font-size: 1.4rem; }
   .story.feature .story-cover { height: 14rem; }
 }
